@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=52">
 </head>
-<body class="case-study-page-body" data-theme="light">
+<body class="case-study-page-body cs-tldr-active" data-theme="light">
 
   <script>
     (function() {
@@ -120,21 +120,11 @@
         </div>
       </dl>
 
-      <div class="cs-summary-actions">
-        <a href="https://capitall-three.vercel.app" target="_blank" rel="noopener noreferrer" class="cs-action-btn primary">
-          <span>View Live Site</span>
-          <span class="cs-arrow">↗</span>
-        </a>
-        <a href="index.html#works" class="cs-action-btn secondary">
-          <span>← Back to all projects</span>
-        </a>
-      </div>
-
       <!-- Interactive Toggles (Matching Reference Case Study) -->
       <div class="cs-sidebar-toggles">
         <label class="cs-toggle-row">
           <span class="cs-toggle-label">TL;DR Mode</span>
-          <input type="checkbox" id="toggle-tldr" class="cs-toggle-input">
+          <input type="checkbox" id="toggle-tldr" class="cs-toggle-input" checked>
           <span class="cs-toggle-track"><span class="cs-toggle-thumb"></span></span>
         </label>
         <label class="cs-toggle-row">
@@ -380,6 +370,33 @@
           if (playIcon) playIcon.style.display = 'block';
           if (pauseIcon) pauseIcon.style.display = 'none';
           videoToggleBtn.setAttribute('aria-label', 'Play Video');
+        }
+      });
+    }
+
+    // TL;DR Mode & Reduced Motion Toggles
+    const tldrToggle = document.getElementById('toggle-tldr');
+    const motionToggle = document.getElementById('toggle-motion');
+
+    if (tldrToggle) {
+      tldrToggle.addEventListener('change', (e) => {
+        document.body.classList.toggle('cs-tldr-active', e.target.checked);
+      });
+    }
+
+    if (motionToggle) {
+      motionToggle.addEventListener('change', (e) => {
+        document.body.classList.toggle('cs-reduced-motion', e.target.checked);
+        if (heroVideo) {
+          if (e.target.checked) {
+            heroVideo.pause();
+            if (playIcon) playIcon.style.display = 'block';
+            if (pauseIcon) pauseIcon.style.display = 'none';
+          } else {
+            heroVideo.play();
+            if (playIcon) playIcon.style.display = 'none';
+            if (pauseIcon) pauseIcon.style.display = 'block';
+          }
         }
       });
     }
